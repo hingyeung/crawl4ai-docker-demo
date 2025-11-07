@@ -1,0 +1,24 @@
+meta {
+  name: Get LLM job details
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:11235/llm/job/:task_id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  task_id: {{task_id}}
+}
+
+vars:pre-request {
+  task_id: llm_1762502328_281472767451328
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Check Cold Brew price at Coles
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:11235/llm/job
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "url": "https://www.coles.com.au/product/first-press-cold-drip-10-shot-coffee-500ml-3506265",
+    "q": "Extract the product name, current price, whether it is on discount. If the product is on discount, include the original price and the amount saved",
+    "schema": "{\"product_name\": \"string\", \"current_price\": \"float\", \"original_price\": \"float\", \"on_discount\": \"boolean\", \"amount_saved\": \"float\"}",
+    "cache": false
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

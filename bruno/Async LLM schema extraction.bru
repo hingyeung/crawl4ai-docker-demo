@@ -1,0 +1,25 @@
+meta {
+  name: Async LLM schema extraction
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:11235/llm/job
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "url": "https://example.com/article",
+    "q": "Extract the article title, author, publication date, and main points",
+    "schema": "{\"title\": \"string\", \"author\": \"string\", \"date\": \"string\", \"points\": [\"string\"]}",
+    "cache": false
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

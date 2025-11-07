@@ -1,0 +1,25 @@
+meta {
+  name: Markdown with LLM
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:11235/md
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "url": "https://example.com",
+    "f": "llm",
+    "q": "summarise the content of this page",
+    "temperature": 0.2
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
